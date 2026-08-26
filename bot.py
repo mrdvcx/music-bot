@@ -15,7 +15,7 @@ ydl_opts = {
     'format': 'bestaudio/best',
     'noplaylist': True,
     'quiet': True,
-    'default_search': 'scsearch1:',  # SoundCloud orqali qidiradi
+    'default_search': 'scsearch1',  # YouTube emas, SoundCloud ishlatiladi
     'nocheckcertificate': True,
     'outtmpl': '%(title)s.%(ext)s',
 }
