@@ -5,18 +5,17 @@ from aiogram.filters import Command
 from aiogram.types import FSInputFile
 import yt_dlp
 
-# Bot tokeningizni kiriting
 BOT_TOKEN = "8620904959:AAHGFon3j5ljc94ZLdYhZ73HaFyIlM_fG-E"
 
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
 
+# YouTube o'rniga SoundCloud va umumiy qidiruvdan foydalanamiz (blokka tushmaydi)
 ydl_opts = {
     'format': 'bestaudio/best',
     'noplaylist': True,
     'quiet': True,
-    'default_search': 'ytsearch1',
-    'user_agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+    'default_search': 'scsearch1:',  # SoundCloud orqali qidiradi
     'nocheckcertificate': True,
     'outtmpl': '%(title)s.%(ext)s',
 }
@@ -35,7 +34,7 @@ async def download_music(message: types.Message):
     def search_and_download():
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
             info = ydl.extract_info(query, download=True)
-            if 'entries' in info:
+            if 'entries' in info and len(info['entries']) > 0:
                 info = info['entries'][0]
             filename = ydl.prepare_filename(info)
             return filename, info.get('title', 'Audio')
@@ -51,7 +50,7 @@ async def download_music(message: types.Message):
             os.remove(filename)
             
     except Exception as e:
-        await msg.edit_text("❌ Musiqani yuklashda xatolik yuz berdi.")
+        await msg.edit_text("❌ Musiqani yuklashda xatolik yuz berdi. Boshqa nom bilan qayta urinib ko'ring.")
         print(f"Xatolik: {e}")
 
 async def main():
