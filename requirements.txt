@@ -1,3 +1,2 @@
 aiogram
-ytmusicapi
-spotipy
+yt-dlp
